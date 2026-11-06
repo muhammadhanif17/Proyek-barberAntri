@@ -2,7 +2,9 @@
 
 Aplikasi web antrean barbershop. Pelanggan bisa melihat barbershop di sekitarnya lewat peta beserta antreannya secara real-time, lalu mengambil nomor antrean dari rumah. Pemilik barbershop (mitra) mengelola antrean, layanan, kapster, dan tokonya dari satu dashboard.
 
-Aplikasi berjalan di **Vercel** dan otomatis diperbarui setiap ada push ke branch `main`.
+**Coba aplikasinya: https://barberantrii.vercel.app**
+
+Aplikasi berjalan di Vercel dan otomatis diperbarui setiap ada push ke branch `main`.
 
 ## Fitur
 
