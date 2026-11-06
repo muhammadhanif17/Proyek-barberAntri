@@ -1,0 +1,42 @@
+# Daftar file/folder yang TIDAK ikut ke git.
+# Panduan: https://docs.github.com/id/get-started/getting-started-with-git/ignoring-files
+
+# Paket hasil npm install
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Hasil pengujian
+/coverage
+
+# Hasil build Next.js
+/.next/
+/out/
+/build
+
+# Lain-lain
+.DS_Store
+*.pem
+
+# Log error npm/yarn/pnpm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# File environment berisi kunci/rahasia (JANGAN di-commit).
+# Pengecualian: .env.example sebagai contoh isian.
+.env*
+!.env.example
+
+# Pengaturan lokal Vercel CLI
+.vercel
+
+# File sementara TypeScript (dibuat otomatis oleh Next.js)
+*.tsbuildinfo
+next-env.d.ts

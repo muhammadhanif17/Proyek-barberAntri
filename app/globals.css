@@ -1,0 +1,166 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+  BarberAntri tidak punya mode gelap. Varian `dark:` di komponen shadcn
+  hanya aktif kalau ada class `.dark`, jadi tidak ikut tema gelap HP/laptop.
+*/
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   1. Token warna BarberAntri.
+      Jangan tambah warna di sini tanpa persetujuan.
+   ========================================================================== */
+:root {
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --ink: #17191f;
+  --ink-2: #2a2d35;
+  --muted-text: #5b5f68;
+  --border-line: #e1dcd2;
+  --input-border: #cfcac0;
+  --primary-base: #b23a0e;
+  --primary-soft: #fff6f1;
+  --highlight: #f0a36e; /* oranye aksen (nama "accent" sudah dipakai shadcn) */
+  --success: #0f6b5f;
+  --success-soft: #ddefea;
+  --success-text: #0b5247;
+  --warning: #d18a1f;
+  --warning-soft: #fbebd1;
+  --warning-text: #7a4a06;
+  --danger: #8e1b0b;
+  --danger-soft: #f7dcd6;
+  --danger-text: #7a1709;
+  --map-me: #2563eb;
+
+  /* ------------------------------------------------------------------------
+     2. Variabel bawaan shadcn/ui, diisi dengan token di atas supaya semua
+        komponen shadcn otomatis ikut desain BarberAntri.
+     ------------------------------------------------------------------------ */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--primary-base);
+  --primary-foreground: var(--surface);
+  --secondary: var(--bg);
+  --secondary-foreground: var(--ink);
+  --muted: var(--bg);
+  --muted-foreground: var(--muted-text);
+  --accent: var(--primary-soft);
+  --accent-foreground: var(--ink);
+  --destructive: var(--danger);
+  --border: var(--border-line);
+  --input: var(--input-border);
+  --ring: var(--primary-base);
+  --radius: 0.625rem; /* 10px, dasar radius komponen shadcn */
+  --sidebar: var(--ink);
+  --sidebar-foreground: var(--bg);
+  --sidebar-primary: var(--highlight);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: var(--ink-2);
+  --sidebar-accent-foreground: var(--surface);
+  --sidebar-border: var(--ink-2);
+  --sidebar-ring: var(--primary-base);
+}
+
+/* ==========================================================================
+   3. Kelas Tailwind yang dihasilkan (mis. bg-ink, text-highlight, rounded-card).
+      Nama muted/accent/border/input mengikuti arti di shadcn; warna teks
+      sekunder = text-muted-foreground, oranye aksen = text-highlight/bg-highlight.
+   ========================================================================== */
+@theme inline {
+  /* Breakpoint: HP < 700px, tablet 700-1099px (tablet:), desktop >= 1100px (desktop:) */
+  --breakpoint-tablet: 43.75rem; /* 700px */
+  --breakpoint-desktop: 68.75rem; /* 1100px */
+
+  /* Font (variabelnya dibuat oleh next/font di app/layout.tsx) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+
+  /* Warna khusus BarberAntri */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-primary-soft: var(--primary-soft);
+  --color-highlight: var(--highlight);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-text: var(--success-text);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-text: var(--warning-text);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-text: var(--danger-text);
+  --color-map-me: var(--map-me);
+
+  /* Warna bawaan shadcn */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Radius: input 10, tombol 12, kartu 16/20, tiket 24 */
+  --radius-input: 10px;
+  --radius-button: 12px;
+  --radius-card: 16px;
+  --radius-card-lg: 20px;
+  --radius-ticket: 24px;
+
+  /* Radius bawaan shadcn (dipakai komponen di components/ui) */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground text-[15px] leading-normal;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
